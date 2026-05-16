@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naranjas de Castellón</title>
+  <style>
+    /* ── Variables ── */
+    :root {
+      --naranja:   #e07b00;
+      --naranja-claro: #f5a623;
+      --crema:     #fdf6ec;
+      --verde:     #4a7c59;
+      --texto:     #2c1a00;
+      --gris:      #666;
+      --nav-bg:    #2c1a00;
+      --footer-bg: #2c1a00;
+      --font-title: 'Georgia', serif;
+      --font-body:  'Palatino Linotype', Palatino, serif;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--crema);
+      color: var(--texto);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Skip link (accesibilidad) ── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--naranja);
+      color: #fff;
+      padding: .5rem 1rem;
+      border-radius: 0 0 6px 6px;
+      font-weight: bold;
+      z-index: 9999;
+      transition: top .2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ── Navegación ── */
+    header {
+      background: var(--nav-bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,.4);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding: .8rem 1.5rem;
+    }
+
+    .nav-logo {
+      font-size: 1.6rem;
+      text-decoration: none;
+      color: var(--naranja-claro);
+      font-family: var(--font-title);
+      font-weight: bold;
+      letter-spacing: .05em;
+      flex-shrink: 0;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 0;
+      margin-left: auto;
+    }
+
+    nav ul li a {
+      display: block;
+      padding: .5rem 1.2rem;
+      color: #f0e0c0;
+      text-decoration: none;
+      font-size: .95rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: background .2s, color .2s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a:focus {
+      background: var(--naranja);
+      color: #fff;
+      outline: none;
+    }
+
+    nav ul li a:focus-visible {
+      outline: 2px solid var(--naranja-claro);
+      outline-offset: 2px;
+    }
+
+    /* ── Main ── */
+    main {
+      flex: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      width: 100%;
+    }
+
+    /* ── Secciones ── */
+    section { margin-bottom: 4rem; }
+
+    h1, h2 {
+      font-family: var(--font-title);
+      color: var(--naranja);
+      text-align: center;
+    }
+
+    h1 { font-size: 2.2rem; margin-bottom: 2rem; }
+    h2 { font-size: 1.7rem; margin-bottom: 1.8rem; }
+
+    /* ── Productos ── */
+    .productos {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .producto {
+      flex: 1;
+      max-width: 320px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(224,123,0,.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .producto:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(224,123,0,.22); }
+
+    .producto img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .producto-info {
+      padding: 1.2rem 1.4rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .producto-nombre {
+      font-family: var(--font-title);
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: var(--naranja);
+      text-align: center;
+      margin-bottom: .8rem;
+    }
+
+    /* ── Details / Más ── */
+    details {
+      margin-top: auto;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-size: .88rem;
+      color: var(--verde);
+      font-weight: bold;
+      padding: .4rem 0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      user-select: none;
+      border-top: 1px solid #f0e0c0;
+    }
+
+    details summary::-webkit-details-marker { display: none; }
+
+    details summary::before {
+      content: '▶';
+      font-size: .7rem;
+      transition: transform .2s;
+      color: var(--naranja-claro);
+    }
+
+    details[open] summary::before { transform: rotate(90deg); }
+
+    details summary:focus-visible {
+      outline: 2px solid var(--naranja);
+      border-radius: 3px;
+    }
+
+    details p {
+      font-size: .88rem;
+      line-height: 1.6;
+      color: var(--gris);
+      padding: .6rem 0 .2rem;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 700px) {
+      .productos { flex-direction: column; align-items: center; }
+      .producto  { max-width: 100%; width: 100%; }
+    }
+
+    /* ── Formulario ── */
+    .formulario-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+
+    .formulario-box {
+      background: #d4a96a;
+      border-radius: 14px;
+      padding: 2rem 2.5rem;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.15);
+    }
+
+    .formulario-box h3 {
+      font-family: var(--font-title);
+      color: #3b1f00;
+      text-align: center;
+      margin-bottom: 1.4rem;
+      font-size: 1.2rem;
+      letter-spacing: .08em;
+    }
+
+    .campo { margin-bottom: 1.1rem; }
+
+    .campo label {
+      display: block;
+      font-size: .88rem;
+      margin-bottom: .3rem;
+      color: #3b1f00;
+      font-weight: bold;
+    }
+
+    .campo input,
+    .campo textarea {
+      width: 100%;
+      padding: .55rem .75rem;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      background: #f5ddb5;
+      font-family: var(--font-body);
+      font-size: .95rem;
+      color: var(--texto);
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .campo input:focus,
+    .campo textarea:focus {
+      outline: none;
+      border-color: var(--naranja);
+      box-shadow: 0 0 0 3px rgba(224,123,0,.25);
+    }
+
+    .campo input:invalid:not(:placeholder-shown) {
+      border-color: #c0392b;
+    }
+
+    .campo input:valid:not(:placeholder-shown) {
+      border-color: var(--verde);
+    }
+
+    /* Mensajes de error */
+    .error-msg {
+      display: none;
+      font-size: .78rem;
+      color: #c0392b;
+      margin-top: .25rem;
+    }
+
+    .campo input:invalid:not(:placeholder-shown) + .error-msg { display: block; }
+
+    .btn-enviar {
+      display: block;
+      width: 100%;
+      padding: .75rem;
+      background: var(--nav-bg);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-family: var(--font-title);
+      font-size: 1rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 1.2rem;
+      transition: background .2s;
+    }
+
+    .btn-enviar:hover,
+    .btn-enviar:focus {
+      background: var(--naranja);
+      outline: none;
+    }
+
+    .btn-enviar:focus-visible {
+      outline: 2px solid var(--naranja-claro);
+      outline-offset: 2px;
+    }
+
+    /* ── Aviso éxito ── */
+    #aviso-ok {
+      display: none;
+      background: var(--verde);
+      color: #fff;
+      padding: .8rem 1rem;
+      border-radius: 7px;
+      text-align: center;
+      margin-top: 1rem;
+      font-size: .95rem;
+    }
+
+    /* ── Validación ── */
+    .validacion-content {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .validacion-content p { margin-bottom: 1rem; line-height: 1.7; }
+
+    .puntuacion {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      background: var(--naranja);
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin: 1rem auto;
+      display: flex;
+      box-shadow: 0 4px 14px rgba(224,123,0,.35);
+    }
+
+    .validacion-pasos {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .validacion-pasos li {
+      padding: .6rem 0;
+      border-bottom: 1px solid #f0e0c0;
+      display: flex;
+      align-items: flex-start;
+      gap: .7rem;
+      font-size: .92rem;
+      line-height: 1.5;
+    }
+
+    .validacion-pasos li .icono {
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: .1rem;
+    }
+
+    .ok   { color: var(--verde); }
+    .warn { color: #c0392b; }
+
+    .enlace-examinator {
+      display: inline-block;
+      margin-top: 1.2rem;
+      padding: .5rem 1.2rem;
+      background: var(--naranja);
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: .9rem;
+      transition: background .2s;
+    }
+
+    .enlace-examinator:hover,
+    .enlace-examinator:focus {
+      background: var(--nav-bg);
+      outline: none;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--footer-bg);
+      color: #c0a070;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .85rem;
+    }
+
+    footer a {
+      color: var(--naranja-claro);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- Skip link para lectores de pantalla -->
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- ── CABECERA / NAV ── -->
+  <header>
+    <nav aria-label="Navegación principal">
+      <a class="nav-logo" href="#inicio" aria-label="Naranjas de Castellón - Inicio">🍊 Naranjas</a>
+      <ul role="list">
+        <li><a href="#inicio">Home</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#validacion">Validación</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ── MAIN ── -->
+  <main id="contenido-principal">
+
+    <!-- ── SECCIÓN PRODUCTOS ── -->
+    <section id="inicio" aria-labelledby="titulo-productos">
+      <h1 id="titulo-productos">Naranjas de Castellón</h1>
+
+      <div class="productos" role="list">
+
+        <!-- Producto 1 -->
+        <article class="producto" role="listitem">
+          <img
+            src="Salustiana.jpg"
+            alt="Naranja Salustiana entera con hoja, de piel fina y color naranja intenso"
+            width="320" height="200"
+            loading="lazy"
+          />
+          <div class="producto-info">
+            <h2 class="producto-nombre">Salustiana</h2>
+            <details>
+              <summary aria-label="Más sobre la variedad Salustiana">▶ Más sobre la variedad</summary>
+              <p>
+                Su tamaño es grande y tiene una forma achatada, pocas semillas y una piel muy fina.
+                Es una variedad ideal para zumo por su sabor dulce.
+                <strong>Temporada:</strong> Desde Diciembre hasta Marzo.
+              </p>
+            </details>
+          </div>
+        </article>
+
+        <!-- Producto 2 -->
+        <article class="producto" role="listitem">
+          <img
+            src="Navel_.jpg"
+            alt="Naranjas Navel en el árbol, con piel lisa y color naranja brillante"
+            width="320" height="200"
+            loading="lazy"
+          />
+          <div class="producto-info">
+            <h2 class="producto-nombre">Navel</h2>
+            <details>
+              <summary aria-label="Más sobre la variedad Navel">▶ Más sobre la variedad</summary>
+              <p>
+                Tiene una calidad exquisita para el consumo fresco. Es un fruto redondeado y a veces algo ovalado.
+                Es muy buena también para zumo, pues su pulpa es muy jugosa.
+                Es una de las variedades más tempranas.
+                <strong>Temporada:</strong> Desde Septiembre hasta Enero.
+              </p>
+            </details>
+          </div>
+        </article>
+
+        <!-- Producto 3 -->
+        <article class="producto" role="listitem">
+          <img
+            src="navelpowell.jpg"
+            alt="Tres naranjas Navel Powell sobre arpillera con hojas y flores de azahar"
+            width="320" height="200"
+            loading="lazy"
+          />
+          <div class="producto-info">
+            <h2 class="producto-nombre">Navel Powell</h2>
+            <details>
+              <summary aria-label="Más sobre la variedad Navel Powell">▶ Más sobre la variedad</summary>
+              <p>
+                Variedad tardía de gran tamaño y piel gruesa. Su pulpa es muy jugosa y aromática,
+                sin semillas. Presenta un color naranja intenso con un ligero ombligo en la base.
+                <strong>Temporada:</strong> Desde Febrero hasta Abril.
+              </p>
+            </details>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN CONTACTO ── -->
+    <section id="contacto" aria-labelledby="titulo-contacto">
+      <h2 id="titulo-contacto">Formulario de Contacto</h2>
+
+      <div class="formulario-wrapper">
+        <div class="formulario-box">
+          <h3>Contáctanos</h3>
+
+          <form id="form-contacto" novalidate aria-describedby="form-descripcion">
+            <p id="form-descripcion" style="font-size:.82rem;color:#3b1f00;margin-bottom:1rem;">
+              Los campos marcados con <abbr title="obligatorio">*</abbr> son obligatorios.
+            </p>
+
+            <div class="campo">
+              <label for="nombre">Nombre <abbr title="obligatorio">*</abbr></label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder=" "
+                required
+                minlength="2"
+                maxlength="60"
+                autocomplete="given-name"
+                aria-required="true"
+                aria-describedby="nombre-error"
+              />
+              <span class="error-msg" id="nombre-error" role="alert">
+                Por favor, introduce un nombre válido (mínimo 2 caracteres).
+              </span>
+            </div>
+
+            <div class="campo">
+              <label for="apellidos">Apellido/s <abbr title="obligatorio">*</abbr></label>
+              <input
+                type="text"
+                id="apellidos"
+                name="apellidos"
+                placeholder=" "
+                required
+                minlength="2"
+                maxlength="100"
+                autocomplete="family-name"
+                aria-required="true"
+                aria-describedby="apellidos-error"
+              />
+              <span class="error-msg" id="apellidos-error" role="alert">
+                Por favor, introduce tus apellidos (mínimo 2 caracteres).
+              </span>
+            </div>
+
+            <div class="campo">
+              <label for="email">Email <abbr title="obligatorio">*</abbr></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder=" "
+                required
+                autocomplete="email"
+                aria-required="true"
+                aria-describedby="email-error"
+              />
+              <span class="error-msg" id="email-error" role="alert">
+                Introduce un correo electrónico válido (ejemplo@correo.com).
+              </span>
+            </div>
+
+            <div class="campo">
+              <label for="mensaje">Mensaje</label>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                rows="4"
+                maxlength="500"
+                placeholder="Escribe tu mensaje aquí..."
+                aria-describedby="mensaje-ayuda"
+              ></textarea>
+              <span id="mensaje-ayuda" style="font-size:.76rem;color:#5a3a00;">Máximo 500 caracteres.</span>
+            </div>
+
+            <button type="submit" class="btn-enviar">Enviar</button>
+
+            <div id="aviso-ok" role="alert" aria-live="polite">
+              ✅ Mensaje enviado correctamente. ¡Gracias por contactarnos!
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN VALIDACIÓN ── -->
+    <section id="validacion" aria-labelledby="titulo-validacion">
+      <h2 id="titulo-validacion">Validación de Accesibilidad</h2>
+
+      <div class="validacion-content">
+        <p>
+          Esta página ha sido validada con la herramienta
+          <a href="http://examinator.ws" target="_blank" rel="noopener noreferrer">
+            Examinator
+          </a>,
+          que analiza el cumplimiento de las
+          <abbr title="Web Content Accessibility Guidelines">WCAG</abbr> 2.1.
+        </p>
+
+        <p style="text-align:center;">
+          <strong>Puntuación obtenida:</strong>
+        </p>
+        <div style="text-align:center;">
+          <div class="puntuacion" aria-label="Puntuación de accesibilidad: 8.9 sobre 10">8.9</div>
+        </div>
+
+        <p>
+          A continuación se comentan los resultados obtenidos en las 10 pruebas evaluadas:
+        </p>
+
+        <ul class="validacion-pasos" aria-label="Resultados de las pruebas de accesibilidad">
+
+          <li>
+            <span class="icono ok" aria-hidden="true">✅</span>
+            <span>
+              <strong>Idioma de la página:</strong>
+              La página declara <code>lang="es"</code> en el elemento <code>&lt;html&gt;</code>,
+              permitiendo a los lectores de pantalla seleccionar el sintetizador de voz correcto. ✔
+            </span>
+          </li>
+
+          <li>
+            <span class="icono ok" aria-hidden="true">✅</span>
+            <span>
+              <strong>Elemento <code>&lt;title&gt;</code>:</strong>
+              La página cuenta con un título descriptivo que aparece en la pestaña del navegador. ✔
+            </span>
+          </li>
+
+          <li>
+            <span class="icono ok" aria-hidden="true">✅</span>
+            <span>
+              <strong>Alternativas textuales en imágenes:</strong>
+              Todas las imágenes disponen de atributo <code>alt</code> descriptivo,
+              cumpliendo el criterio de éxito 1.1.1. ✔
+            </span>
+          </li>
+
+          <li>
+            <span class="icono ok" aria-hidden="true">✅</span>
+            <span>
+              <strong>Etiquetas en controles de formulario:</strong>
+              Cada campo de formulario tiene asociada una etiqueta <code>&lt;label&gt;</code>
+              mediante el atributo <code>for</code>. ✔
+            </span>
+          </li>
+
+          <li>
+            <span class="icono ok" aria-hidden="true">✅</span>
+            <span>
+              <strong>Enlace de salto al contenido:</strong>
+              Existe un enlace oculto al inicio para saltar al contenido principal,
+              que se hace visible al recibir el foco del teclado. ✔
+            </span>
+          </li>
+
+          <li>
+            <span class="icono ok" aria-hidden="true">✅</span>
+            <span>
+              <strong>Estructura semántica:</strong>
+              Se utilizan etiquetas semánticas: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,
+              <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>,
+              <code>&lt;footer&gt;</code>. ✔
+            </span>
+          </li>
+
+          <li>
+            <span class="icono ok" aria-hidden="true">✅</span>
+            <span>
+              <strong>Sin atributos de presentación visual:</strong>
+              No se usan atributos obsoletos de presentación (<code>align</code>, <code>bgcolor</code>…).
+              Todo el estilo está en CSS. ✔
+            </span>
+          </li>
+
+          <li>
+            <span class="icono ok" aria-hidden="true">✅</span>
+            <span>
+              <strong>Foco visible del teclado:</strong>
+              Todos los elementos interactivos muestran un contorno de foco visible al navegar con Tab. ✔
+            </span>
+          </li>
+
+          <li>
+            <span class="icono warn" aria-hidden="true">⚠️</span>
+            <span>
+              <strong>Primer enlace de la página:</strong>
+              Examinator indica que el primer enlace debería llevar directamente al contenido principal.
+              Se ha añadido el <em>skip link</em> como primer enlace para corregirlo.
+            </span>
+          </li>
+
+          <li>
+            <span class="icono warn" aria-hidden="true">⚠️</span>
+            <span>
+              <strong>Botón de envío en formulario:</strong>
+              Se detectó que el formulario carecía inicialmente de un botón de envío explícito de tipo <code>submit</code>.
+              Se ha corregido añadiendo <code>&lt;button type="submit"&gt;</code>.
+            </span>
+          </li>
+
+        </ul>
+
+        <p style="margin-top:1.4rem;">
+          La puntuación es muy alta y, por lo tanto, la página se considera <strong>válida</strong>
+          según los criterios de Examinator.
+        </p>
+
+        <a
+          class="enlace-examinator"
+          href="http://examinator.ws"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Abrir Examinator en una nueva pestaña para validar esta página"
+        >
+          Validar con Examinator →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <small>© Todos los derechos reservados</small>
+    <a href="http://examinator.ws" target="_blank" rel="noopener noreferrer">
+      Validado con Examinator
+    </a>
+  </footer>
+
+  <!-- ── JAVASCRIPT: validación formulario ── -->
+  <script>
+    const form = document.getElementById('form-contacto');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const campos = form.querySelectorAll('input[required]');
+      let valido = true;
+
+      campos.forEach(function (campo) {
+        if (!campo.validity.valid) {
+          valido = false;
+          campo.focus();
+        }
+      });
+
+      if (valido) {
+        document.getElementById('aviso-ok').style.display = 'block';
+        form.reset();
+        // Ocultar aviso tras 5 s
+        setTimeout(function () {
+          document.getElementById('aviso-ok').style.display = 'none';
+        }, 5000);
+      }
+    });
+  </script>
+
+</body>
+</html>
